@@ -1,31 +1,40 @@
 #include <iostream>
-#include <stdexcept>
-#include "IntArray.h"
+#include <string>
+#include "DynamicArray.h"
 
 int main() {
-    IntArray arr(5);
+    std::cout << "Test1\n";
+    DynamicArray<int> a(3);
+    a.set(0, 10);
+    a.set(1, 20);
+    a.set(2, 30);
+    
+    DynamicArray<int> b(3);
+    b.set(0, 1);
+    b.set(1, 2);
+    b.set(2, 3);
 
+    std::cout << "Array a: " << a << "\n";
+    std::cout << "Array b: " << b << "\n";
+    
     try {
-        std::cout << "Try index 10 (size 5)\n";
-        arr.set(10, 42);
-    } 
-    catch (const std::out_of_range& e) {
-        std::cout << "std::out_of_range: " << e.what() << "\n\n";
+        double dist = a.distance(b);
+        std::cout << "Distance: " << dist << "\n";
+    } catch (const std::exception& e) {
+        std::cout << "Error: " << e.what() << "\n";
     }
 
-    try {
-        std::cout << "Try value 200 (-100;100)\n";
-        arr.set(0, 200);
-    } 
-    catch (const std::invalid_argument& e) {
-        std::cout << "std::invalid_argument: " << e.what() << "\n\n";
-    }
+    std::cout << "Test2\n";
+    DynamicArray<std::string> strArr(2);
+    strArr.set(0, "abc");
+    strArr.set(1, "qwe");
+    
+    std::cout << "Array strArr: " << strArr << "\n";
 
     try {
-        std::cout << "Try huge array\n";
-        IntArray huge(2000000000); 
-    } 
-    catch (const std::bad_alloc& e) {
-        std::cout << "std::bad_alloc: " << e.what();
+        double dist = strArr.distance(strArr);
+        std::cout << "Distance: " << dist << "\n";
+    } catch (const std::bad_typeid& e) {
+        std::cout << "Error\n";
     }
 }
